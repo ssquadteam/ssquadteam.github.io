@@ -33,6 +33,22 @@ export type Job = {
 export const jobs: Job[] = [
   {
     role: "Kotlin Developer",
+    org: "SaltyMC",
+    url: "https://store.saltymc.org/",
+    logo: "/logos/saltymc.webp",
+    from: "2026",
+    summary: "Working on the server's software and plugins.",
+  },
+  {
+    role: "Kotlin + Groovy Developer",
+    org: "MCHub",
+    url: "https://mchub.com/",
+    logo: "/logos/mchub.webp",
+    from: "2026",
+    summary: "Working on the server's software and plugins.",
+  },
+  {
+    role: "Kotlin Developer",
     org: "OPLegends",
     url: "https://oplegends.com/",
     logo: "/logos/oplegends.webp",
