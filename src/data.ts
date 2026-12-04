@@ -72,6 +72,15 @@ export const jobs: Job[] = [
     summary: "Building a big Kotlin codebase from the ground up, and keeping it running.",
   },
   {
+    role: "Java Developer",
+    org: "FyreSMP",
+    url: "https://store.fyresmp.net/",
+    logo: "https://cdn.tebex.io/webstore/1785026/images/1785026-9930af1736606c8685f2aab1f2405baede929c67.png",
+    from: "2026",
+    to: "2026",
+    summary: "Developed and maintained server software and plugins for FyreSMP’s North American and European servers.",
+  },
+  {
     role: "Fabric Developer",
     org: "SmashMC",
     url: "https://www.smashmc.co/",

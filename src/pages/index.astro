@@ -167,7 +167,8 @@ const description =
                         {j.role}
                       </h3>
                       <span class="years">
-                        {j.to ? `${j.from} – ${j.to}` : j.from}
+                        {j.to && j.to !== j.from ? `${j.from} – ${j.to}` : j.from}
+                        {j.to && " · Past role"}
                       </span>
                     </div>
                     <p class="org">{j.url ? <a href={j.url}>{j.org} ↗</a> : j.org}</p>
