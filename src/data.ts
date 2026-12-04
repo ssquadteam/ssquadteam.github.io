@@ -28,7 +28,6 @@ export type Job = {
   from: string;
   to?: string;
   summary: string;
-  pixelLogo?: boolean;
 };
 
 export const jobs: Job[] = [
@@ -76,8 +75,7 @@ export const jobs: Job[] = [
     role: "Kotlin Developer",
     org: "Unstable Network",
     url: "https://store.unstable.sh/",
-    logo: "/logos/unstable.png",
-    pixelLogo: true,
+    logo: "https://dunb17ur4ymx4.cloudfront.net/webstore/logos/1b4975196a340334b33dcedaba1b64c04fb109db.webp",
     from: "2026",
     summary: "Rewrote the entire Codebase in a proprietary custom plugin system (w/ Kotlin based Mixin's support)",
   },
