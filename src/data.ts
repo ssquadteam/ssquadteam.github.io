@@ -329,11 +329,7 @@ export const graft = {
     "Live mixins into the server and other plugins",
     "Built for Paper, Folia's regionised threading and Canopy",
   ],
-  stats: [
-    { value: "3", label: "live servers already running on it" },
-    { value: "Hundreds", label: "of concurrent players on each, in the mid-to-high hundreds" },
-    { value: "0", label: "restarts needed to ship a module update" },
-  ],
+  live: "Running live on three servers, each with concurrent players in the mid-to-high hundreds.",
 };
 
 export const chapters = [

@@ -153,13 +153,8 @@ const description =
                 Now most of my work sits <em>below</em> the gameplay: proxies, server forks, plugin frameworks and the
                 infrastructure under them.
               </p>
+              <p class="facts-line">{jobs.length} teams built for, {repoCount} public repos, {articles.length} press articles.</p>
             </article>
-            <div class="panel span-6 panel-stats" data-reveal>
-              <div><b>2021</b><span>running servers since</span></div>
-              <div><b>{jobs.length}</b><span>teams built for</span></div>
-              <div><b>{repoCount}</b><span>public repos</span></div>
-              <div><b>{articles.length}</b><span>press articles</span></div>
-            </div>
             <div class="panel span-6 hotbar-panel" data-reveal>
               <div>
                 <p class="caption">My hotbar · click a slot or press 1–9</p>
@@ -221,7 +216,7 @@ const description =
           <div class="grid">
             {
               feats.map((f, i) => (
-                <article class="panel feat span-3" data-reveal style={`--d:${(i % 2) * 0.12}s`}>
+                <article class={`panel feat ${i === 0 ? "span-6 feat-lead" : "span-2"}`} data-reveal>
                   <div class="feat-top">
                     <Icon name={f.icon as any} scale={3} />
                     <div>
@@ -250,9 +245,9 @@ const description =
             <div class="boot-copy">
               <span class="caption">Chapter {ch("boot")}</span>
               <h2 class="sfx">Booting Windows 95</h2>
-              <p class="narration" data-at="0.1">Five days after launch, I had the JPC x86 emulator running headless on the Hytale server.</p>
-              <p class="narration" data-at="0.4">Its VGA output streams onto the in-game world map. Hotbar slots switch between keyboard and mouse.</p>
-              <p class="narration" data-at="0.7">Then DOOM, on the same map. Walking moves you, jumping fires.</p>
+              <p class="boot-note" data-at="0.1">Five days after launch, I had the JPC x86 emulator running headless on the Hytale server.</p>
+              <p class="boot-note" data-at="0.4">Its VGA output streams onto the in-game world map. Hotbar slots switch between keyboard and mouse.</p>
+              <p class="boot-note" data-at="0.7">Then DOOM, on the same map. Walking moves you, jumping fires.</p>
             </div>
             <div class="crt" aria-hidden="true">
               <div class="crt-screen">
@@ -278,10 +273,10 @@ const description =
             <h2 class="sfx">Extra! Extra!</h2>
             <p class="dek">What gaming and tech outlets wrote about the Hytale experiments.</p>
           </header>
-          <ul class="clippings">
+          <ul class="clippings" data-reveal>
             {
               articles.map((a, i) => (
-                <li data-reveal style={`--r:${tilt(i)}deg; --d:${(i % 4) * 0.08}s`}>
+                <li style={`--r:${tilt(i)}deg`}>
                   <a href={a.url}>
                     <b>{a.outlet}</b>
                     <span>{a.title}</span>
@@ -339,7 +334,7 @@ const description =
           <header class="chapter-head" data-reveal>
             <span class="caption caption-purple">Chapter {ch("graft")}</span>
             <h2 class="sfx sfx-paper">{graft.name}</h2>
-            <p class="dek">My own plugin platform. Closed source, already in production.</p>
+            <p class="dek">My own plugin platform. Closed source.</p>
           </header>
           <div class="dossier" data-reveal>
             <div class="dossier-art">
@@ -349,17 +344,8 @@ const description =
             <div class="dossier-body">
               <p class="big-line">{graft.pitch}</p>
               <ul class="facts facts-paper">{graft.points.map((x) => <li>{x}</li>)}</ul>
+              <p class="graft-live">{graft.live}</p>
             </div>
-          </div>
-          <div class="stats stats-big">
-            {
-              graft.stats.map((s, i) => (
-                <div data-reveal style={`--d:${i * 0.12}s`}>
-                  <b class:list={[{ long: s.value.length > 3 }]}>{s.value}</b>
-                  <span>{s.label}</span>
-                </div>
-              ))
-            }
           </div>
           <p class="folio">{pg("graft")}</p>
         </div>
@@ -419,6 +405,9 @@ const description =
                 <p class="bubble bubble-right">
                   Got a server that needs building, fixing or making faster? Message me on Discord, it's the quickest way.
                 </p>
+              </div>
+            </div>
+            <div class="back-actions">
                 <div class="links">
                   <button class="btn btn-primary" data-copy={profile.discord}>Discord: {profile.discord} ⧉</button>
                   <a class="btn" href={profile.github} rel="me">GitHub ↗</a>
@@ -426,7 +415,6 @@ const description =
                   <a class="btn" href={`mailto:${profile.email}`}>Email</a>
                 </div>
                 <span class="copied" aria-live="polite"></span>
-              </div>
             </div>
             <p class="cover-foot"><span>© {new Date().getFullYear()} Sadat Sahib</span><span>cxv7 · SSquadTeam</span></p>
           </div>
