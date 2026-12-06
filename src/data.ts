@@ -339,12 +339,11 @@ export const graft = {
 export const chapters = [
   ["origin", "Origin story"],
   ["crossplay", "The crossplay"],
-  ["feats", "Things I made Hytale do"],
+  ["feats", "The Hytale experiments"],
   ["boot", "Booting Windows 95"],
   ["press", "Extra! Extra!"],
   ["roster", "The roster"],
   ["graft", "Graft (declassified)"],
   ["workshop", "The workshop"],
-  ["inventory", "Inventory"],
   ["contact", "To be continued"],
 ] as const;
