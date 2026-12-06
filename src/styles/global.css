@@ -281,6 +281,29 @@ p {
   margin-bottom: 1.4rem;
 }
 
+.status {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.status > span {
+  white-space: nowrap;
+}
+
+.status .avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status .avail::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #6ee7a0;
+  box-shadow: 0 0 8px #6ee7a0;
+}
+
 .hero h1 {
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   text-shadow: 4px 4px 0 var(--lav-0);

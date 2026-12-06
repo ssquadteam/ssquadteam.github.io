@@ -77,7 +77,7 @@ export const jobs: Job[] = [
     url: "https://store.unstable.sh/",
     logo: "https://dunb17ur4ymx4.cloudfront.net/webstore/logos/1b4975196a340334b33dcedaba1b64c04fb109db.webp",
     from: "2026",
-    summary: "Rewrote the entire Codebase in a proprietary custom plugin system (w/ Kotlin based Mixin's support)",
+    summary: "Rewrote the entire codebase in a proprietary custom plugin system (w/ Kotlin-based Mixin support)",
   },
   {
     role: "Java Developer",
@@ -117,7 +117,7 @@ export const jobs: Job[] = [
     summary: "Developed and maintained a custom Folia fork and the server's plugins.",
   },
   {
-    role: "CEO & Infrastructure Lead",
+    role: "Founder & Infrastructure Lead",
     org: "Minex Network",
     logo: "/logos/minex.webp",
     from: "2021",
