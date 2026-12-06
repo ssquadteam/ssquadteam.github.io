@@ -28,8 +28,6 @@ export type Job = {
   from: string;
   to?: string;
   summary: string;
-  /** Server concurrent players: average and peak, from public server trackers (Dec 2026). */
-  ccu?: { avg: string; peak: string };
 };
 
 export const jobs: Job[] = [
@@ -39,7 +37,6 @@ export const jobs: Job[] = [
     url: "https://store.saltymc.org/",
     logo: "/logos/saltymc.webp",
     from: "2026",
-    ccu: { avg: "102", peak: "153" },
     summary: "Working on the server's software and plugins.",
   },
   {
@@ -48,7 +45,6 @@ export const jobs: Job[] = [
     url: "https://mchub.com/",
     logo: "/logos/mchub.webp",
     from: "2026",
-    ccu: { avg: "1.7K", peak: "3.8K" },
     summary: "Working on the server's software and plugins.",
   },
   {
@@ -57,7 +53,6 @@ export const jobs: Job[] = [
     url: "https://oplegends.com/",
     logo: "/logos/oplegends.webp",
     from: "2026",
-    ccu: { avg: "1.2K", peak: "2.9K" },
     summary: "Working on the server's software and plugins.",
   },
   {
@@ -91,7 +86,6 @@ export const jobs: Job[] = [
     logo: "https://cdn.tebex.io/webstore/1785026/images/1785026-9930af1736606c8685f2aab1f2405baede929c67.png",
     from: "2026",
     to: "2026",
-    ccu: { avg: "144", peak: "536" },
     summary: "Developed and maintained server software and plugins for FyreSMP’s North American and European servers.",
   },
   {
