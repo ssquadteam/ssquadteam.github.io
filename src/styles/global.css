@@ -250,67 +250,29 @@ ul {
   background: var(--white);
   color: var(--ink);
   border: var(--line);
-  border-radius: 22px;
+  border-radius: 18px;
   padding: 14px 18px;
   font-weight: 700;
   line-height: 1.35;
   max-width: 340px;
 }
 
-.bubble::before,
 .bubble::after {
   content: "";
   position: absolute;
-  width: 26px;
-  height: 22px;
+  bottom: 22px;
+  width: 29px;
+  height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 28'%3E%3Cpath d='M3 0L28 16L3 28Z' fill='%230b0b0b'/%3E%3Cpath d='M0 1.65L21.85 15.63L0 26.12Z' fill='%23fffdf8'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
 }
 
-.bubble::before {
-  background: var(--ink);
-}
-
-.bubble::after {
-  background: var(--white);
-  transform: scale(0.72);
-}
-
-.bubble-left::before,
 .bubble-left::after {
-  right: -21px;
-  bottom: 14px;
-  clip-path: polygon(0 0, 100% 70%, 0 100%);
-  transform-origin: 0 60%;
+  right: -29px;
 }
 
-.bubble-right::before,
 .bubble-right::after {
-  left: -21px;
-  bottom: 14px;
-  clip-path: polygon(100% 0, 0 70%, 100% 100%);
-  transform-origin: 100% 60%;
-}
-
-.bubble-up::before,
-.bubble-up::after {
-  left: 26px;
-  top: -20px;
-  clip-path: polygon(0 100%, 30% 0, 100% 100%);
-  transform-origin: 30% 100%;
-}
-
-.bubble-down::before,
-.bubble-down::after {
-  left: 40px;
-  bottom: -20px;
-  clip-path: polygon(0 0, 100% 0, 20% 100%);
-  transform-origin: 20% 0;
-}
-
-.bubble-left::after,
-.bubble-right::after,
-.bubble-up::after,
-.bubble-down::after {
-  transform: scale(0.62);
+  left: -29px;
+  transform: scaleX(-1);
 }
 
 /* ---------- buttons ---------- */
@@ -520,10 +482,9 @@ ul {
 .cover-lines a {
   display: grid;
   border: var(--line);
-  border-left-width: 10px;
-  border-left-color: var(--p);
+  box-shadow: inset 10px 0 0 var(--p);
   background: var(--white);
-  padding: 8px 14px;
+  padding: 8px 14px 8px 24px;
   text-decoration: none;
   font-size: 15px;
   font-weight: 700;
@@ -537,7 +498,7 @@ ul {
 
 .cover-lines a:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: inset 10px 0 0 var(--p), 4px 4px 0 var(--ink);
 }
 
 .badge {
