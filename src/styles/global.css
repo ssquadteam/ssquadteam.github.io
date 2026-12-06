@@ -755,6 +755,20 @@ section.block:nth-of-type(even) {
   text-decoration: underline;
 }
 
+.job-body .ccu {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  font: 400 0.78rem/1.6 var(--font-mono);
+  color: var(--muted);
+  border: 1px solid var(--lav-0);
+}
+
+.job-body .ccu b {
+  color: #6ee7a0;
+  font-weight: 400;
+}
+
 .job-body p:last-child {
   margin-top: 8px;
   color: var(--muted);

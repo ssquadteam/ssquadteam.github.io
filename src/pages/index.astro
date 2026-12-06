@@ -172,6 +172,11 @@ const description =
                       </span>
                     </div>
                     <p class="org">{j.url ? <a href={j.url}>{j.org} ↗</a> : j.org}</p>
+                    {j.ccu && (
+                      <p class="ccu" title="Concurrent players on the server, from public server trackers">
+                        <b>{j.ccu.avg}</b> avg · <b>{j.ccu.peak}</b> peak CCU
+                      </p>
+                    )}
                     <p>{j.summary}</p>
                   </div>
                 </li>
