@@ -319,3 +319,32 @@ export const more: Project[] = [
   { repo: "TempleMaps", icon: "win95", lang: "Java", stars: 7, blurb: "Run x86 operating systems like Windows 95 on the Hytale world map." },
   { repo: "DoomMaps", icon: "skull", lang: "Java", stars: 7, blurb: "Play DOOM on the Hytale world map." },
 ];
+
+export const graft = {
+  name: "Graft",
+  pitch:
+    "A hot-reload module loader for Paper, Folia and Canopy. Gameplay ships as modules that load, unload and update while the server is running, mixins included.",
+  points: [
+    "Swap a module live: no restart, no kicked players",
+    "Live mixins into the server and other plugins",
+    "Built for Paper, Folia's regionised threading and Canopy",
+  ],
+  stats: [
+    { value: "3", label: "live servers already running on it" },
+    { value: "Hundreds", label: "of concurrent players on each, in the mid-to-high hundreds" },
+    { value: "0", label: "restarts needed to ship a module update" },
+  ],
+};
+
+export const chapters = [
+  ["origin", "Origin story"],
+  ["crossplay", "The crossplay"],
+  ["feats", "Things I made Hytale do"],
+  ["boot", "Booting Windows 95"],
+  ["press", "Extra! Extra!"],
+  ["roster", "The roster"],
+  ["graft", "Graft (declassified)"],
+  ["workshop", "The workshop"],
+  ["inventory", "Inventory"],
+  ["contact", "To be continued"],
+] as const;

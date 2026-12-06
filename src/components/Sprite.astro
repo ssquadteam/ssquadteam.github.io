@@ -1,0 +1,36 @@
+---
+import { spriteRects, type SpriteName } from "../sprites";
+
+interface Props {
+  name: SpriteName;
+  scale?: number;
+  class?: string;
+  label?: string;
+}
+const { name, scale = 6, class: cls, label } = Astro.props;
+const { width, height, rects } = spriteRects(name);
+const clip = `visor-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  class:list={["sprite", `sprite-${name}`, cls]}
+  viewBox={`0 0 ${width} ${height}`}
+  width={width * scale}
+  height={height * scale}
+  shape-rendering="crispEdges"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+>
+  {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+  {
+    name === "hero" && (
+      <g clip-path={`url(#${clip})`}>
+        <clipPath id={clip}>
+          <rect x="5" y="7" width="12" height="4" />
+        </clipPath>
+        <rect class="glint" x="3" y="7" width="2" height="4" fill="#f2efe8" opacity="0.55" />
+      </g>
+    )
+  }
+</svg>

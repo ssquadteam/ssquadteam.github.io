@@ -1,10 +1,12 @@
 ---
+import "@fontsource/bangers/400.css";
+import "@fontsource/comic-neue/400.css";
+import "@fontsource/comic-neue/700.css";
 import "@fontsource/silkscreen/400.css";
-import "@fontsource/pixelify-sans/400.css";
-import "@fontsource/jetbrains-mono/400.css";
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import { profile, hotbar, jobs, press, feats, shoutouts, featured, more, type Project } from "../data";
+import Sprite from "../components/Sprite.astro";
+import { profile, hotbar, jobs, press, feats, shoutouts, featured, more, graft, chapters, type Project } from "../data";
 
 async function gh(path: string) {
   try {
@@ -19,22 +21,11 @@ const [top, rest, user] = await Promise.all([Promise.all(featured.map(live)), Pr
 const repoCount: number = user?.public_repos ?? 87;
 
 const articles = Object.values(press);
-const shownPress = 6;
 const outletsFor = (keys: (keyof typeof press)[]) => keys.map((k) => press[k]!);
+const pad = (n: number) => String(n).padStart(2, "0");
+const tilt = (i: number) => [-3, 2, -1.5, 3, -2.5, 1, 2.5, -2, 1.5, -1, 3][i % 11];
+const sfx = ["KRA-KOOM!", "BZZT!", "BLAM!", "WHOA!"];
 
-const nav = [
-  ["about", "About"],
-  ["experience", "Experience"],
-  ["achievements", "Achievements"],
-  ["press", "Press"],
-  ["projects", "Projects"],
-  ["contact", "Contact"],
-];
-
-const stars = [
-  ["6%", "12%", "0s"], ["18%", "34%", "1.1s"], ["10%", "58%", "0.4s"], ["26%", "8%", "1.7s"],
-  ["72%", "46%", "0.8s"], ["88%", "60%", "2s"], ["62%", "8%", "0.2s"], ["80%", "38%", "1.4s"],
-];
 const title = "Sadat Sahib (cxv7) · Java & Kotlin developer";
 const description =
   "Sadat Sahib, aka cxv7 / SSquadTeam. Java & Kotlin developer from Bangladesh building Minecraft & Hytale server software: proxies, Paper forks and the Minecraft ⇄ Hytale crossplay.";
@@ -50,130 +41,267 @@ const description =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0f0c1b" />
+    <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#origin">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
 
-    <header class="nav">
-      <div class="wrap">
-        <a class="brand" href="#top"><img class="px" src="/favicon.png" width="40" height="40" alt="" />cxv7</a>
-        <button class="btn nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-        <nav class="nav-links" id="nav-links" aria-label="Sections">
-          {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-        </nav>
-      </div>
+    <header class="masthead">
+      <a class="brand" href="#top">CXV7 <span>#01</span></a>
+      <details class="toc-menu">
+        <summary>Contents</summary>
+        <ol>
+          {chapters.map(([id, name], i) => <li><a href={`#${id}`}><span>{pad(i + 1)}</span>{name}</a></li>)}
+        </ol>
+      </details>
     </header>
 
-    <main id="main">
-      <section class="hero" id="top">
-        <div class="wrap">
-          <div>
-            <p class="status"><span>{profile.location}</span> <span class="avail">Currently taking select new projects</span></p>
-            <h1>Sadat Sahib</h1>
-            <p class="aka">aka <b>cxv7</b> / <b>SSquadTeam</b></p>
-            <p class="lede">
-              Java &amp; Kotlin developer. I build Minecraft and Hytale server software: proxies, Paper forks, and mods
-              that make games do things they were never meant to.
-            </p>
-            <div class="cta">
-              <a class="btn btn-primary" href="#achievements">See what I've built</a>
-              <a class="btn" href={profile.github} rel="me">GitHub ↗</a>
+    <main id="top">
+      <!-- Cover: turns like a page as you scroll -->
+      <section class="scene cover-scene" data-scene style="--len: 230vh">
+        <div class="stage">
+          <div class="book">
+            <div class="inside pagebox">
+              <p class="caption">Inside front cover</p>
+              <h2 class="sfx sfx-sm">In this issue</h2>
+              <ol class="toc">
+                {
+                  chapters.map(([id, name], i) => (
+                    <li>
+                      <a href={`#${id}`}>
+                        <span class="toc-name">{name}</span>
+                        <span class="toc-dots" />
+                        <span class="toc-pg">p. {pad(i + 2)}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+              <p class="credits">
+                Starring <b>Sadat Sahib</b>, aka <b>cxv7</b> / <b>SSquadTeam</b>. Java &amp; Kotlin developer, Dhaka.
+              </p>
+            </div>
+
+            <div class="cover pagebox">
+              <div class="cover-bar">
+                <span>Issue #01</span><span>Dec 2026</span><span>{profile.location}</span>
+              </div>
+              <div class="cover-tone" aria-hidden="true"></div>
+              <h1 class="cover-title" aria-label="Sadat Sahib, aka cxv7">
+                <span class="logo" aria-hidden="true">{[..."CXV7"].map((c, i) => <span style={`--i:${i}`}>{c}</span>)}</span>
+                <span class="real-name">Sadat Sahib</span>
+              </h1>
+              <p class="cover-tag">The kid from Dhaka who made two games talk to each other.</p>
+              <div class="badge" aria-hidden="true"><span>As seen in</span><b>IGN</b><span>&amp; PC Gamer!</span></div>
+              <div class="cover-hero">
+                <p class="bubble bubble-left">Hey! I'm Sadat. Java &amp; Kotlin developer. <b>Scroll to start reading.</b></p>
+                <Sprite name="hero" scale={9} class="hero-sprite" label="Pixel-art me: purple helmet, black suit" />
+              </div>
+              <div class="cover-foot">
+                <span>Java &amp; Kotlin developer · Minecraft &amp; Hytale server software</span>
+                <span class="avail">Taking select new projects</span>
+              </div>
             </div>
           </div>
+          <p class="scroll-hint" aria-hidden="true">scroll ↓</p>
+        </div>
+      </section>
 
-          <div class="stage pixel" role="group" aria-label="Pixel art of my Minecraft skin, cxv7">
-            {stars.map(([x, y, d]) => <span class="star" style={`--x:${x};--y:${y};--d:${d}`} aria-hidden="true"></span>)}
-            <img class="moon px" src="/sprites/moon.png" alt="" />
-            <div class="ground"></div>
-            <div class="actor">
-              <span class="nametag">cxv7</span>
-              <button class="avatar" data-view="front" aria-label="Wave hello"></button>
+      <!-- Chapter 1 -->
+      <section class="chapter" id="origin">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption">Chapter 01</span>
+            <h2 class="sfx">Origin story</h2>
+          </header>
+          <div class="grid">
+            <article class="panel span-3" data-reveal>
+              <p class="caption caption-yellow" data-type>2021. Dhaka, Bangladesh.</p>
+              <div class="panel-art"><Sprite name="rack" scale={8} /></div>
+              <p class="narration">A small Minecraft server goes live. Running it means fixing it every time it breaks.</p>
+            </article>
+            <article class="panel span-3 panel-tone" data-reveal>
+              <p class="sfx sfx-pop" data-pop>CRASH!</p>
+              <div class="panel-art shake"><Sprite name="rack" scale={8} /></div>
+              <p class="bubble bubble-up" data-pop style="--d: .35s">...again?!</p>
+            </article>
+            <article class="panel span-2" data-reveal>
+              <div class="panel-art"><Sprite name="laptop" scale={7} /></div>
+              <p class="narration">So I learned Java to fix it. Then Kotlin. Then how servers actually work.</p>
+            </article>
+            <article class="panel span-4 panel-ink" data-reveal>
+              <p class="caption" data-type>Five years later.</p>
+              <p class="big-line">
+                Most of my work sits <em>below</em> the gameplay: proxies, server forks, plugin frameworks and the infrastructure
+                they run on.
+              </p>
+              <div class="stats">
+                <div><b>2021</b><span>running servers since</span></div>
+                <div><b>{jobs.length}</b><span>teams built for</span></div>
+                <div><b>{repoCount}</b><span>public repos</span></div>
+                <div><b>{articles.length}</b><span>press articles</span></div>
+              </div>
+            </article>
+          </div>
+          <p class="folio">p. 02</p>
+        </div>
+      </section>
+
+      <!-- Chapter 2: splash page -->
+      <section class="scene splash-scene" id="crossplay" data-scene style="--len: 320vh">
+        <div class="stage">
+          <div class="splash">
+            <p class="caption splash-cap"><span>Chapter 02</span> January 2026. One week after Hytale launched.</p>
+            <svg class="burst" viewBox="0 0 200 200" aria-hidden="true">
+              <polygon points="100,4 118,62 176,30 142,82 198,100 142,118 176,170 118,138 100,196 82,138 24,170 58,118 2,100 58,82 24,30 82,62" />
+            </svg>
+            <h2 class="sfx sfx-huge" aria-label="Kra-koom! Minecraft and Hytale crossplay">KRA-KOOM!</h2>
+            <div class="block block-mc">
+              <Sprite name="grass" scale={10} />
+              <span>Minecraft</span>
             </div>
-            <div class="stage-ui">
-              <button class="btn" data-turn="-1" aria-label="Turn left">◀</button>
-              <span class="stage-hint">click me · turn me</span>
-              <button class="btn" data-turn="1" aria-label="Turn right">▶</button>
+            <svg class="zap" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M0 30 L60 8 L110 52 L170 8 L230 52 L290 8 L340 52 L400 30" />
+            </svg>
+            <div class="block block-ht">
+              <Sprite name="crystal" scale={10} />
+              <span>Hytale</span>
             </div>
+            <p class="bubble bubble-down splash-q" data-at="0.45">Wait. Minecraft players can join a <b>Hytale</b> world?!</p>
+            <a class="clip clip-a" data-at="0.62" href={press.ign!.url}><b>IGN</b>{press.ign!.title}</a>
+            <a class="clip clip-b" data-at="0.72" href={press.pcgCross!.url}><b>PC Gamer</b>"Modding arch-sorcerer casually invents Minecraft x Hytale crossplay"</a>
           </div>
         </div>
       </section>
 
-      <section class="block" id="about">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="chest" scale={3} /><h2>About</h2></div>
-          <div class="about-grid">
-            <div data-reveal>
-              <p>
-                I'm Sadat, a developer from Dhaka who has been running and building game servers since 2021. Most of my
-                work sits below the gameplay: proxies, server forks, plugin frameworks and the infrastructure they run on.
-              </p>
-              <p>
-                In January 2026, a week after Hytale launched, I got it talking to Minecraft, running Windows 95, and
-                running itself. That got picked up by IGN, PC Gamer, Dexerto and a lot more.
-              </p>
-            </div>
-            <div class="stats" data-reveal>
-              <div class="stat pixel"><b>2021</b><span>running servers since</span></div>
-              <div class="stat pixel"><b>{jobs.length}</b><span>teams worked with</span></div>
-              <div class="stat pixel"><b>{repoCount}</b><span>public repos</span></div>
-              <div class="stat pixel"><b>{articles.length}</b><span>press articles</span></div>
-            </div>
-          </div>
-
-          <div class="hotbar-wrap" data-reveal>
-            <p class="hotbar-label">// my hotbar. click a slot or press 1–9</p>
-            <div class="hotbar" role="tablist" aria-label="Tech stack">
-              {
-                hotbar.map((h, i) => (
-                  <button
-                    class="slot"
-                    role="tab"
-                    aria-selected={i === 0 ? "true" : "false"}
-                    aria-controls="hotbar-info"
-                    aria-label={h.name}
-                    data-name={h.name}
-                    data-note={h.note}
-                  >
-                    <span class="n">{i + 1}</span>
-                    <Icon name={h.icon as any} />
-                  </button>
-                ))
-              }
-            </div>
-            <p class="hotbar-info" id="hotbar-info" role="tabpanel" aria-live="polite">
-              <b>{hotbar[0]!.name}</b><span>{hotbar[0]!.note}</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="block" id="experience">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="sword" scale={3} /><h2>Experience</h2></div>
-          <p class="sub" data-reveal>Servers and studios I've built for since 2021.</p>
-          <ol class="timeline">
+      <!-- Chapter 3 -->
+      <section class="chapter" id="feats">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption">Chapter 03</span>
+            <h2 class="sfx">Things I made Hytale do</h2>
+            <p class="dek">Hytale's server is plain Java. So I started making it do things nobody planned for.</p>
+          </header>
+          <div class="grid">
             {
-              jobs.map((j) => (
-                <li class="job" data-reveal>
-                  <div class="logo-frame pixel">
-                    <img src={j.logo} alt={`${j.org} logo`} loading="lazy" />
-                  </div>
-                  <div class="job-body pixel">
-                    <div class="job-top">
-                      <h3>
-                        {j.role}
-                      </h3>
-                      <span class="years">
-                        {j.to && j.to !== j.from ? `${j.from} – ${j.to}` : j.from}
-                        {j.to && " · Past role"}
-                      </span>
+              feats.map((f, i) => (
+                <article class={`panel feat ${i % 3 === 0 ? "span-4" : "span-2"} ${i === 3 ? "span-6" : ""}`} data-reveal>
+                  <p class="sfx sfx-pop sfx-corner" data-pop>{sfx[i]}</p>
+                  <div class="feat-top">
+                    <Icon name={f.icon as any} scale={3} />
+                    <div>
+                      <span class="caption caption-sm">{f.when}</span>
+                      <h3>{f.title}</h3>
                     </div>
-                    <p class="org">{j.url ? <a href={j.url}>{j.org} ↗</a> : j.org}</p>
-                    <p>{j.summary}</p>
                   </div>
+                  <p>{f.body}</p>
+                  <ul class="facts">{f.facts.map((x) => <li>{x}</li>)}</ul>
+                  <p class="covered">
+                    <span>Covered by</span>
+                    {outletsFor(f.coverage).map((a) => <a href={a.url} title={a.title}>{a.outlet}</a>)}
+                    {f.repo && <a class="src" href={f.repo}>Source ↗</a>}
+                  </p>
+                </article>
+              ))
+            }
+          </div>
+          <p class="folio">p. 04</p>
+        </div>
+      </section>
+
+      <!-- Chapter 4: CRT boot -->
+      <section class="scene boot-scene" id="boot" data-scene style="--len: 280vh">
+        <div class="stage">
+          <div class="boot">
+            <div class="boot-copy">
+              <span class="caption">Chapter 04</span>
+              <h2 class="sfx">Booting Windows 95</h2>
+              <p class="narration" data-at="0.1">Five days after launch, I got an x86 emulator running headless on the Hytale server.</p>
+              <p class="narration" data-at="0.4">Its VGA output streams onto the in-game world map. Hotbar slots switch keyboard and mouse.</p>
+              <p class="narration" data-at="0.7">Then DOOM. Walk to move, jump to shoot.</p>
+            </div>
+            <div class="crt" aria-hidden="true">
+              <div class="crt-screen">
+                <div class="crt-on"></div>
+                <pre class="crt-lines"><span data-at="0.08">CXV7 BIOS v1.0  (JPC x86, headless)</span>
+<span data-at="0.14">Memory test: 65536K OK</span>
+<span data-at="0.2">Output: VGA 640x480 → Hytale world map</span>
+<span data-at="0.26">Booting from C:\ ...</span>
+<span data-at="0.34" class="crt-big">Starting Windows 95...</span>
+<span data-at="0.5">C:\&gt; cd GAMES</span>
+<span data-at="0.56">C:\GAMES&gt; doom.exe</span>
+<span data-at="0.64" class="crt-big crt-purple">35 FPS. Delta compressed.</span></pre>
+              </div>
+              <div class="crt-base"><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter 5 -->
+      <section class="chapter" id="press">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption">Chapter 05</span>
+            <h2 class="sfx">Extra! Extra!</h2>
+            <p class="dek">What gaming and tech outlets wrote about the Hytale experiments.</p>
+          </header>
+          <ul class="clippings">
+            {
+              articles.map((a, i) => (
+                <li data-reveal style={`--r:${tilt(i)}deg`}>
+                  <a href={a.url}>
+                    <b>{a.outlet}</b>
+                    <span>{a.title}</span>
+                    <time>{a.date}</time>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="reactions">
+            {
+              shoutouts.map((s, i) => (
+                <a class="reaction" href={s.url} data-reveal>
+                  <p class={`bubble ${i ? "bubble-right" : "bubble-left"}`}>"{s.quote}"</p>
+                  <span class="who"><b>{s.who}</b> · {s.role} · on X</span>
+                </a>
+              ))
+            }
+          </div>
+          <p class="folio">p. 06</p>
+        </div>
+      </section>
+
+      <!-- Chapter 6: horizontal roster -->
+      <section class="scene roster-scene" id="roster" data-scene data-track style={`--len: ${110 + jobs.length * 28}vh`}>
+        <div class="stage">
+          <header class="roster-head">
+            <span class="caption">Chapter 06</span>
+            <h2 class="sfx">The roster</h2>
+            <p class="dek">Servers and studios I've built for since 2021. Collect them all.</p>
+          </header>
+          <ol class="track">
+            {
+              jobs.map((j, i) => (
+                <li class={`card ${j.to ? "card-past" : ""}`}>
+                  <div class="card-top">
+                    <span>#{pad(i + 1)}/{pad(jobs.length)}</span>
+                    <span>{j.to && j.to !== j.from ? `${j.from}–${j.to}` : j.from}</span>
+                  </div>
+                  <div class="card-art">
+                    <img src={j.logo} alt={`${j.org} logo`} loading="lazy" />
+                    {j.to && <span class="stamp">Past role</span>}
+                  </div>
+                  <h3>{j.url ? <a href={j.url}>{j.org} ↗</a> : j.org}</h3>
+                  <p class="card-role">{j.role}</p>
+                  <p>{j.summary}</p>
                 </li>
               ))
             }
@@ -181,172 +309,138 @@ const description =
         </div>
       </section>
 
-      <section class="block" id="achievements">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="trophy" scale={3} /><h2>Technical Achievements</h2></div>
-          <p class="sub" data-reveal>
-            Hytale entered early access on January 13, 2026. Its server is plain Java, so I started making it do things
-            nobody planned for.
-          </p>
-          <div class="feats">
+      <!-- Chapter 7: Graft -->
+      <section class="chapter chapter-ink" id="graft">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption caption-purple">Chapter 07</span>
+            <h2 class="sfx sfx-paper">{graft.name}</h2>
+            <p class="dek">My own plugin platform. Mostly classified. Partly declassified, just for you.</p>
+          </header>
+          <div class="dossier" data-reveal>
+            <div class="dossier-art">
+              <Sprite name="folder" scale={10} />
+              <span class="stamp stamp-big" data-pop style="--d: .5s">Declassified</span>
+            </div>
+            <div class="dossier-body">
+              <p class="big-line">{graft.pitch}</p>
+              <ul class="facts facts-paper">{graft.points.map((x) => <li>{x}</li>)}</ul>
+              <p class="redacted">
+                Internals: <span>████████████</span> <span>██████</span> <span>█████████████</span>. Ask me on Discord.
+              </p>
+            </div>
+          </div>
+          <div class="stats stats-big">
             {
-              feats.map((f) => (
-                <article class="feat pixel" data-reveal>
-                  <div class="feat-top">
-                    <Icon name={f.icon as any} />
-                    <div>
-                      <span class="unlocked">Achievement unlocked</span>
-                      <h3>{f.title}</h3>
-                      <span class="when">{f.when}</span>
-                    </div>
-                  </div>
-                  <p>{f.body}</p>
-                  <ul class="facts">
-                    {f.facts.map((x) => (
-                      <li class="tag">{x}</li>
-                    ))}
-                  </ul>
-                  <div class="feat-foot">
-                    <span>covered by</span>
-                    {outletsFor(f.coverage).map((a) => (
-                      <a href={a.url} title={a.title}>
-                        {a.outlet}
-                      </a>
-                    ))}
-                    {f.repo && (
-                      <a href={f.repo} style="margin-left:auto">
-                        source ↗
-                      </a>
-                    )}
-                  </div>
-                </article>
+              graft.stats.map((s, i) => (
+                <div data-reveal style={`--d:${i * 0.12}s`}>
+                  <b class:list={[{ long: s.value.length > 3 }]}>{s.value}</b>
+                  <span>{s.label}</span>
+                </div>
               ))
             }
           </div>
-
-          <div class="chat" data-reveal aria-label="Reactions">
-            {
-              shoutouts.map((s) => (
-                <a class="chat-line" href={s.url}>
-                  <span class="who">&lt;{s.who}&gt;</span> {s.quote}
-                  <span class="role">{s.role} · on X</span>
-                </a>
-              ))
-            }
-          </div>
+          <p class="folio">p. 08</p>
         </div>
       </section>
 
-      <section class="block" id="press">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="news" scale={3} /><h2>In the Press</h2></div>
-          <p class="sub" data-reveal>What gaming and tech outlets wrote about the Hytale experiments.</p>
-          <ul class="press" data-reveal>
-            {
-              articles.slice(0, shownPress).map((a) => (
-                <li>
-                  <a href={a.url}>
-                    <span class="outlet">{a.outlet}</span>
-                    <span class="headline">{a.title}</span>
-                    <time>{a.date}</time>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-          <details class="more-press">
-            <summary class="btn">
-              <span class="open-label">Show {articles.length - shownPress} more</span><span class="close-label">Show less</span>
-            </summary>
-            <ul class="press" style="border-top:0">
-              {
-                articles.slice(shownPress).map((a) => (
-                  <li>
-                    <a href={a.url}>
-                      <span class="outlet">{a.outlet}</span>
-                      <span class="headline">{a.title}</span>
-                      <time>{a.date}</time>
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </details>
-        </div>
-      </section>
-
-      <section class="block" id="projects">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="chest" scale={3} /><h2>Projects</h2></div>
-          <p class="sub" data-reveal>Open source, all on GitHub.</p>
-          <div class="projects">
+      <!-- Chapter 8 -->
+      <section class="chapter" id="workshop">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption">Chapter 08</span>
+            <h2 class="sfx">The workshop</h2>
+            <p class="dek">Open source, all on GitHub.</p>
+          </header>
+          <div class="grid">
             {
               top.map((p) => (
-                <a class="project pixel" href={`${profile.github}/${p.repo}`} data-reveal>
+                <a class="panel project span-2" href={`${profile.github}/${p.repo}`} data-reveal>
                   <div class="project-top">
                     <Icon name={p.icon as any} scale={3} />
-                    <span class="meta">
-                      <span class="lang" data-lang={p.lang}>
-                        {p.lang}
-                      </span>
-                      <span class="star-count">★ {p.stars}</span>
-                    </span>
+                    <span class="caption caption-sm">{p.lang} · ★ {p.stars}</span>
                   </div>
                   <h3>{p.repo}</h3>
                   <p>{p.blurb}</p>
-                  {p.points && (
-                    <ul>
-                      {p.points.map((x) => (
-                        <li>{x}</li>
-                      ))}
-                    </ul>
-                  )}
+                  {p.points && <ul class="facts">{p.points.map((x) => <li>{x}</li>)}</ul>}
                   <span class="go">View repo ↗</span>
                 </a>
               ))
             }
+            <div class="panel span-6 mini-panel" data-reveal>
+              <p class="caption">Also in the workshop</p>
+              <ul class="mini">
+                {
+                  rest.map((p) => (
+                    <li>
+                      <a href={`${profile.github}/${p.repo}`}>
+                        <Icon name={p.icon as any} />
+                        <b>{p.repo} <small>★ {p.stars}</small></b>
+                        <span>{p.blurb}</span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
           </div>
-
-          <div class="workshop" data-reveal>
-            <h3>More from the workshop</h3>
-            <ul class="mini">
-              {
-                rest.map((p) => (
-                  <li>
-                    <a href={`${profile.github}/${p.repo}`}>
-                      <Icon name={p.icon as any} />
-                      <b>
-                        {p.repo}
-                        <small>★ {p.stars}</small>
-                      </b>
-                      <span>{p.blurb}</span>
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
+          <p class="folio">p. 09</p>
         </div>
       </section>
 
-      <section class="block contact" id="contact">
-        <div class="wrap">
-          <div class="head" data-reveal><Icon name="mail" scale={3} /><h2>Say hi</h2></div>
-          <p class="sub" data-reveal>Got a server that needs building, fixing or making faster? Discord is the quickest way to reach me.</p>
-          <div class="links" data-reveal>
-            <button class="btn btn-primary" data-copy={profile.discord}>Discord: {profile.discord} ⧉</button>
-            <a class="btn" href={profile.github} rel="me">GitHub ↗</a>
-            <a class="btn" href={profile.x} rel="me">X ↗</a>
-            <a class="btn" href={`mailto:${profile.email}`}>Email</a>
+      <!-- Chapter 9 -->
+      <section class="chapter" id="inventory">
+        <div class="page">
+          <header class="chapter-head" data-reveal>
+            <span class="caption">Chapter 09</span>
+            <h2 class="sfx">Inventory</h2>
+            <p class="dek">What's in my hotbar. Click a slot or press 1–9.</p>
+          </header>
+          <div class="inv" data-reveal>
+            <div class="hotbar" role="tablist" aria-label="Tech stack">
+              {
+                hotbar.map((h, i) => (
+                  <button class="slot" role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls="hotbar-info" aria-label={h.name} data-name={h.name} data-note={h.note}>
+                    <span class="n">{i + 1}</span>
+                    <Icon name={h.icon as any} />
+                  </button>
+                ))
+              }
+            </div>
+            <p class="bubble bubble-up hotbar-info" id="hotbar-info" role="tabpanel" aria-live="polite">
+              <b>{hotbar[0]!.name}</b><span>{hotbar[0]!.note}</span>
+            </p>
           </div>
-          <span class="copied" aria-live="polite"></span>
+          <p class="folio">p. 10</p>
+        </div>
+      </section>
+
+      <!-- Back cover -->
+      <section class="chapter back" id="contact">
+        <div class="page">
+          <div class="back-cover pagebox" data-reveal>
+            <div class="cover-tone" aria-hidden="true"></div>
+            <h2 class="sfx sfx-huge">To be continued...</h2>
+            <div class="back-grid">
+              <Sprite name="hero" scale={7} class="hero-sprite" />
+              <div>
+                <p class="bubble bubble-left">
+                  Got a server that needs building, fixing or making faster? Discord is the quickest way to reach me.
+                </p>
+                <div class="links">
+                  <button class="btn btn-primary" data-copy={profile.discord}>Discord: {profile.discord} ⧉</button>
+                  <a class="btn" href={profile.github} rel="me">GitHub ↗</a>
+                  <a class="btn" href={profile.x} rel="me">X ↗</a>
+                  <a class="btn" href={`mailto:${profile.email}`}>Email</a>
+                </div>
+                <span class="copied" aria-live="polite"></span>
+              </div>
+            </div>
+            <p class="cover-foot"><span>© {new Date().getFullYear()} Sadat Sahib</span><span>Next issue: soon™</span></p>
+          </div>
         </div>
       </section>
     </main>
-
-    <footer>
-      <p>© {new Date().getFullYear()} Sadat Sahib</p>
-    </footer>
 
     <script>
       import "../scripts/main.ts";
