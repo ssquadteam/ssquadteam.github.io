@@ -1616,7 +1616,7 @@ html:not(.motion) .scroll-hint {
 
   .cover-lines a {
     font-size: 13px;
-    padding: 6px 10px;
+    padding: 6px 12px 6px 24px;
   }
 
   .cover-lines b {
@@ -1861,7 +1861,7 @@ html:not(.motion) .scroll-hint {
   }
 
   .cover-lines a {
-    padding: 5px 10px 5px 20px;
+    padding: 5px 10px 5px 22px;
     font-size: 12px;
   }
 
